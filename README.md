@@ -1,5 +1,7 @@
 # *Space-Invaders* en JavaFX
 
+Chef de projet : Kévin Dubreucq
+
 ## Description
 
 Ce projet fournit une implémentation de base du jeu *Space-Invaders* en
