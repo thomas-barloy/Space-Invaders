@@ -1,6 +1,6 @@
 # *Space-Invaders* en JavaFX
 
-Chef de projet : Kévin Lebreucq
+Chef de projet : Kévin Dubreucq
 
 ## Description
 
