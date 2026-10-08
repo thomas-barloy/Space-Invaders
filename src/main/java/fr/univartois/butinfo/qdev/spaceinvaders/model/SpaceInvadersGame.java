@@ -267,6 +267,10 @@ public final class SpaceInvadersGame {
      */
     public void fireShot() {
         // TODO Déclencher un tir, à condition que le délai ait été respecté.
+        if(lastShot + SHOT_TEMPORIZATION < System.currentTimeMillis()) {
+            lastShot = System.currentTimeMillis();
+            addMoving(factory.createShot(ship.getX(), ship.getY() + 10));
+        }
     }
 
     /**
@@ -277,6 +281,12 @@ public final class SpaceInvadersGame {
      */
     public void alienIsDead(IAnimated alien) {
         // TODO Mettre à jour l'état du jeu.
+        score.set(score.get() + 1);
+        nbRemainingAliens -= 1;
+        alien.setDestroyed(true);
+        if (nbRemainingAliens == 0) {
+            controller.gameOver("Bravo, vous avez gagné !!");
+        }
     }
 
     /**
@@ -284,6 +294,10 @@ public final class SpaceInvadersGame {
      */
     public void reducePlayerLife() {
         // TODO Réduire la vie du joueur.
+        life.set(life.get() - 1);
+        if (life.get() == 0) {
+            playerIsDead();
+        }
     }
 
     /**
