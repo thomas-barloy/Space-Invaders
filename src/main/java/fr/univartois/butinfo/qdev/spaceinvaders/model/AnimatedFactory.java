@@ -26,17 +26,17 @@ public class AnimatedFactory implements IAnimatedFactory {
 
     @Override
     public IAnimated createAlien(int x, int y) {
-        return new VaisseauAlien(game,x,y,spriteStore.getSprite("alien.png"));
+        return new VaisseauAlien(game,x,y,spriteStore.getSprite("alien"));
     }
 
     @Override
     public IAnimated createShip(int x, int y) {
-        return new VaisseauJoueur(game,x,y,spriteStore.getSprite("ship.png"));
+        return new VaisseauJoueur(game,x,y,spriteStore.getSprite("ship"));
     }
 
     @Override
     public IAnimated createShot(int x, int y){
-        return new Tir(game,x,y,spriteStore.getSprite("shot.png"));
+        return new Tir(game,x,y,spriteStore.getSprite("shot"));
     }
 
 }
