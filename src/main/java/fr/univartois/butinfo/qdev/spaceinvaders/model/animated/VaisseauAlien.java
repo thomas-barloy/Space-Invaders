@@ -40,34 +40,32 @@ public class VaisseauAlien extends AbstractAnimated{
     @Override
     public void onCollisionWith(IAnimated other) {
 
-        if (this.isCollidingWithTir(other)) {
-            game.removeAnimated(this);
-            game.removeAnimated(other);
+        if (other.isTir()) {
+
             game.alienIsDead(this);
         }
-        if (this.isCollidingWithVaisseau(other)) {
-            game.removeAnimated(this);
-            game.removeAnimated(other);
+        if (other.isVaisseau()) {
+
             game.playerIsDead();
         }
     }
 
     @Override
-    public boolean isCollidingWithVaisseauAlien(IAnimated other) {
+    public boolean isAlien() {
 
         return true;
     }
 
     @Override
-    public boolean isCollidingWithTir(IAnimated other) {
+    public boolean isTir() {
 
         return false;
     }
 
     @Override
-    public boolean isCollidingWithVaisseau(IAnimated other) {
+    public boolean isVaisseau() {
 
-        return true;
+        return false;
     }
 
 }

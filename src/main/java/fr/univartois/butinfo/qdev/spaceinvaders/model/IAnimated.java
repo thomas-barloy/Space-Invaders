@@ -261,11 +261,12 @@ public interface IAnimated {
      * l'affichage, sans toutefois être retiré du jeu.
      */
 
-    boolean  isCollidingWithVaisseauAlien(IAnimated other);
+    boolean isAlien();
 
-    boolean  isCollidingWithTir(IAnimated other);
+    boolean isTir();
 
-    boolean isCollidingWithVaisseau(IAnimated other);
+    boolean isVaisseau();
+
     void onDespawn();
 
     /**

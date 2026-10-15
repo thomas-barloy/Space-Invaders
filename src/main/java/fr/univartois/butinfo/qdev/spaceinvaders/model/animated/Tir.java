@@ -91,34 +91,33 @@ public class Tir extends AbstractAnimated {
 
     @Override
     public void onCollisionWith(IAnimated other) {
-        if (this.isCollidingWithVaisseauAlien(other)) {
-            game.removeAnimated(this);
-            game.removeAnimated(other);
+        if (other.isAlien()) {
+            game.alienIsDead(other);
         }
-        if (this.isCollidingWithTir(other)) {
-            game.removeAnimated(this);
+        if (other.isTir()) {
             game.removeAnimated(other);
+
         }
-        if (this.isCollidingWithVaisseau(other)) {
-            game.removeAnimated(this);
-            game.removeAnimated(other);
+        if( other.isVaisseau()) {
+            game.reducePlayerLife();
         }
+
     }
 
     @Override
-    public boolean isCollidingWithVaisseauAlien(IAnimated other) {
+    public boolean isAlien() {
 
         return false;
     }
 
     @Override
-    public boolean isCollidingWithTir(IAnimated other) {
+    public boolean isTir() {
 
         return true;
     }
 
     @Override
-    public boolean isCollidingWithVaisseau(IAnimated other) {
+    public boolean isVaisseau() {
 
         return false;
     }

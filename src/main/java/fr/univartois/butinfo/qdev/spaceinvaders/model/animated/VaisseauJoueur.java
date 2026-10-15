@@ -20,5 +20,31 @@ public class VaisseauJoueur extends AbstractAnimated {
 
     @Override
     public void onCollisionWith(IAnimated other) {
+        if (other.isAlien()) {
+            game.playerIsDead();
+        }
+        if (other.isTir()) {
+            game.reducePlayerLife();
+        }
+
     }
+
+    @Override
+    public boolean isAlien() {
+
+        return false;
+    }
+
+    @Override
+    public boolean isTir() {
+
+        return false;
+    }
+
+    @Override
+    public boolean isVaisseau() {
+
+        return true;
+    }
+
 }
