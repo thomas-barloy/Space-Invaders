@@ -19,7 +19,6 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.qdev.spaceinvaders.controller.SpaceInvadersController;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -306,7 +305,7 @@ public final class SpaceInvadersGame {
      * Termine la partie lorsque le joueur est tué.
      */
     public void playerIsDead() {
-        animation.stop();
+        stopMoving();
         controller.gameOver("Vous êtes mort !");
     }
 
@@ -314,7 +313,7 @@ public final class SpaceInvadersGame {
      * Termine la partie lorsque les aliens atteignent la planète.
      */
     public void alienReachedPlanet() {
-        animation.stop();
+        stopMoving();
         controller.gameOver("Les aliens ont atteint la planète !");
     }
 
