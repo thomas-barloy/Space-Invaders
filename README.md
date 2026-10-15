@@ -256,8 +256,6 @@ class VaisseauAlien extends AbstractAnimated {
     + onCollisionWith(other : IAnimated) : void
 }
 
-AbstractAnimated--*>VaisseauAlien
-
 ' ----------------- '
 ' Contrôleur JavaFX '
 ' ----------------- '
