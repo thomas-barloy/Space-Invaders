@@ -284,6 +284,7 @@ public final class SpaceInvadersGame {
         score.set(score.get() + 1);
         nbRemainingAliens -= 1;
         alien.setDestroyed(true);
+        removeAnimated(alien);
         if (nbRemainingAliens == 0) {
             controller.gameOver("Bravo, vous avez gagné !!");
         }
