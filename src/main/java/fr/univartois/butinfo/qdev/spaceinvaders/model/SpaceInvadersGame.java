@@ -19,6 +19,7 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauJoueur;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -227,6 +228,17 @@ public final class SpaceInvadersGame {
     private void createAnimated() {
         // On commence par enlever tous les objets animés encore présents.
         clearAnimated();
+        ship = new VaisseauJoueur(this, (double) getRightLimit() /2,getBottomLimit(), spriteStore.getSprite("ship"));
+        addMoving(ship);
+        VaisseauJoueur alien1 = new VaisseauJoueur(this, (double) getRightLimit() /2,getTopLimit(), spriteStore.getSprite("ship"));
+        nbRemainingAliens++;
+        VaisseauJoueur alien2 = new VaisseauJoueur(this, (double) getRightLimit() /2,getTopLimit() +100, spriteStore.getSprite("ship"));
+        nbRemainingAliens++;
+        VaisseauJoueur alien3 = new VaisseauJoueur(this, (double) getRightLimit() /2,getTopLimit() +200, spriteStore.getSprite("ship"));
+        nbRemainingAliens++;
+        addMoving(alien1);
+        addMoving(alien2);
+        addMoving(alien3);
 
         // TODO Créer le vaisseau du joueur et les aliens.
     }

@@ -260,6 +260,13 @@ public interface IAnimated {
      * Réinitialise ou libère certaines ressources lorsque cet objet animé est retiré de
      * l'affichage, sans toutefois être retiré du jeu.
      */
+
+    boolean isAlien();
+
+    boolean isTir();
+
+    boolean isVaisseau();
+
     void onDespawn();
 
     /**
