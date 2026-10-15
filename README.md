@@ -164,6 +164,18 @@ interface IAnimatedFactory {
     + {abstract} createShot(x : int, y : int) : IAnimated
 }
 
+class AnimatedFactory implements IAnimatedFactory {
+    - spriteStore : ISpriteStore
+    - game : SpaceInvadersGame
+    
+    # AnimatedFactory()
+    + setSpriteStore(spriteStore : ISpriteStore) : void
+    + setGame(game : SpaceInvadersGame) : void
+    + createAlien(x : int, y : int) : IAnimated
+    + createShip(x : int, y : int) : IAnimated
+    + createShot(x : int, y : int) : IAnimated
+}
+
 interface ISpaceInvadersController {
     + {abstract} setGame(game : SpaceInvadersGame) : void
     + {abstract} setSpriteStore(spriteStore : ISpriteStore) : void
@@ -296,16 +308,16 @@ SpaceInvadersController o-- "1" ISpriteStore
 
 ### Jalon n°1 - TP n°3
 
-| Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------- | --------------------------------------------- |
-| Représentation d'un tir                    |            | Kevin Dubreucq                                |
-| Représentation du vaisseau du joueur       |            | Maxence Beauvais                              |
-| Représentation d'un vaisseau alien         |            | Thomas Barloy                                 |
-| Gestion des collisions spécifiques         |            |                                               |
-| Création des différents éléments du jeu    |            |                                               |
-| Intégration des vaisseaux dans la partie   |            |                                               |
-| Gestion du tir allié                       |            | Lucas Vanstraceele                            |
-| Gestion de la fin de partie                |            |                                               |
+| Fonctionnalité                             | Terminée ? | Auteur(s)          |
+| ------------------------------------------ |------------|--------------------|
+| Représentation d'un tir                    | Oui        | Kevin Dubreucq     |
+| Représentation du vaisseau du joueur       | Oui        | Maxence Beauvais   |
+| Représentation d'un vaisseau alien         | Oui        | Thomas Barloy      |
+| Gestion des collisions spécifiques         | Oui        | Kevin Dubreucq     |
+| Création des différents éléments du jeu    | Oui        | Lucas Vanstraceele |
+| Intégration des vaisseaux dans la partie   | Oui        | Maxence Beauvais   |
+| Gestion du tir allié                       | Oui        | Lucas Vanstraceele |
+| Gestion de la fin de partie                | Oui        | Lucas Vanstraceele |
 
 ### Jalon n°2 - TP n°4
 
