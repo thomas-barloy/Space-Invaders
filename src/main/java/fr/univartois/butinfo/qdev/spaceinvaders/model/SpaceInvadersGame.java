@@ -27,7 +27,7 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 /**
- * La classe {@link SpaceInvadersGame} permet de gérer une partie du jeu Space-Invaders.
+ * La classe SpaceInvadersGame permet de gérer une partie du jeu Space-Invaders.
  *
  * @author Romain Wallon
  *
@@ -103,7 +103,7 @@ public final class SpaceInvadersGame {
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
 
     /**
-     * L'animation du jeu, qui s'assure que les différents objets se déplacent.
+     * L'animation du jeu, qui permet aux différents objets de se déplacer.
      */
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
 
@@ -268,6 +268,10 @@ public final class SpaceInvadersGame {
      */
     public void fireShot() {
         // TODO Déclencher un tir, à condition que le délai ait été respecté.
+        if(lastShot + SHOT_TEMPORIZATION < System.currentTimeMillis()) {
+            lastShot = System.currentTimeMillis();
+            addMoving(factory.createShot(ship.getX(), ship.getY() + 10));
+        }
     }
 
     /**
@@ -278,6 +282,13 @@ public final class SpaceInvadersGame {
      */
     public void alienIsDead(IAnimated alien) {
         // TODO Mettre à jour l'état du jeu.
+        score.set(score.get() + 1);
+        nbRemainingAliens -= 1;
+        alien.setDestroyed(true);
+        removeAnimated(alien);
+        if (nbRemainingAliens == 0) {
+            controller.gameOver("Bravo, vous avez gagné !!");
+        }
     }
 
     /**
@@ -285,6 +296,10 @@ public final class SpaceInvadersGame {
      */
     public void reducePlayerLife() {
         // TODO Réduire la vie du joueur.
+        life.set(life.get() - 1);
+        if (life.get() == 0) {
+            playerIsDead();
+        }
     }
 
     /**
@@ -308,7 +323,6 @@ public final class SpaceInvadersGame {
      *
      * @param object L'objet à ajouter.
      */
-
     public void addMoving(IAnimated object) {
         movingObjects.add(object);
         addAnimated(object);
@@ -319,7 +333,6 @@ public final class SpaceInvadersGame {
      *
      * @param object L'objet à ajouter.
      */
-
     public void addAnimated(IAnimated object) {
         animatedObjects.add(object);
         controller.addAnimated(object);
