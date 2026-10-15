@@ -19,7 +19,7 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.qdev.spaceinvaders.controller.SpaceInvadersController;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauJoueur;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -27,7 +27,7 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 /**
- * La classe SpaceInvadersGame permet de gérer une partie du jeu Space-Invaders.
+ * La classe {@link SpaceInvadersGame} permet de gérer une partie du jeu Space-Invaders.
  *
  * @author Romain Wallon
  *
@@ -69,7 +69,7 @@ public final class SpaceInvadersGame {
     /**
      * Le vaisseau du joueur.
      */
-    private IAnimated ship;
+    private VaisseauJoueur ship;
 
     /**
      * Le timestamp du dernier tir.
@@ -103,7 +103,7 @@ public final class SpaceInvadersGame {
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
 
     /**
-     * L'animation du jeu, qui permet aux différents objets de se déplacer.
+     * L'animation du jeu, qui s'assure que les différents objets se déplacent.
      */
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
 
@@ -228,7 +228,17 @@ public final class SpaceInvadersGame {
     private void createAnimated() {
         // On commence par enlever tous les objets animés encore présents.
         clearAnimated();
-
+        ship = new VaisseauJoueur(this, (double) getRightLimit() /2,getBottomLimit(), spriteStore.getSprite("ship"));
+        addMoving(ship);
+        VaisseauJoueur alien1 = new VaisseauJoueur(this, (double) getRightLimit() /2,getTopLimit(), spriteStore.getSprite("ship"));
+        nbRemainingAliens++;
+        VaisseauJoueur alien2 = new VaisseauJoueur(this, (double) getRightLimit() /2,getTopLimit() +100, spriteStore.getSprite("ship"));
+        nbRemainingAliens++;
+        VaisseauJoueur alien3 = new VaisseauJoueur(this, (double) getRightLimit() /2,getTopLimit() +200, spriteStore.getSprite("ship"));
+        nbRemainingAliens++;
+        addMoving(alien1);
+        addMoving(alien2);
+        addMoving(alien3);
         // TODO Créer le vaisseau du joueur et les aliens.
     }
 
@@ -268,10 +278,6 @@ public final class SpaceInvadersGame {
      */
     public void fireShot() {
         // TODO Déclencher un tir, à condition que le délai ait été respecté.
-        if(lastShot + SHOT_TEMPORIZATION < System.currentTimeMillis()) {
-            lastShot = System.currentTimeMillis();
-            addMoving(factory.createShot(ship.getX(), ship.getY() + 10));
-        }
     }
 
     /**
@@ -282,13 +288,6 @@ public final class SpaceInvadersGame {
      */
     public void alienIsDead(IAnimated alien) {
         // TODO Mettre à jour l'état du jeu.
-        score.set(score.get() + 1);
-        nbRemainingAliens -= 1;
-        alien.setDestroyed(true);
-        removeAnimated(alien);
-        if (nbRemainingAliens == 0) {
-            controller.gameOver("Bravo, vous avez gagné !!");
-        }
     }
 
     /**
@@ -296,26 +295,20 @@ public final class SpaceInvadersGame {
      */
     public void reducePlayerLife() {
         // TODO Réduire la vie du joueur.
-        life.set(life.get() - 1);
-        if (life.get() == 0) {
-            playerIsDead();
-        }
     }
 
     /**
      * Termine la partie lorsque le joueur est tué.
      */
     public void playerIsDead() {
-        stopMoving();
-        controller.gameOver("Vous êtes mort !");
+        // TODO Interrompre la partie.
     }
 
     /**
      * Termine la partie lorsque les aliens atteignent la planète.
      */
     public void alienReachedPlanet() {
-        stopMoving();
-        controller.gameOver("Les aliens ont atteint la planète !");
+        // TODO Interrompre la partie.
     }
 
     /**
@@ -323,6 +316,7 @@ public final class SpaceInvadersGame {
      *
      * @param object L'objet à ajouter.
      */
+
     public void addMoving(IAnimated object) {
         movingObjects.add(object);
         addAnimated(object);
@@ -333,6 +327,7 @@ public final class SpaceInvadersGame {
      *
      * @param object L'objet à ajouter.
      */
+
     public void addAnimated(IAnimated object) {
         animatedObjects.add(object);
         controller.addAnimated(object);
@@ -362,4 +357,5 @@ public final class SpaceInvadersGame {
         animatedObjects.clear();
         movingObjects.clear();
     }
+
 }
