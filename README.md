@@ -273,6 +273,12 @@ class VaisseauAlien extends AbstractAnimated {
     + onCollisionWith(other : IAnimated) : void
 }
 
+class VaisseauJoueur extends AbstractAnimated  {
+    
+    + VaisseauJoueur (game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + onCollisionWith(other : IAnimated) : void
+}
+
 ' ----------------- '
 ' Contrôleur JavaFX '
 ' ----------------- '
