@@ -132,6 +132,9 @@ interface IAnimated {
     + {abstract} setY(yPosition : double) : void
     + {abstract} getY() : int
     + {abstract} yProperty() : DoubleProperty
+    + {abstract} setRotate(double rotate) : void
+    + {abstract} getRotate() : double
+    + {abstract} rotateProperty() : DoubleProperty
     + {abstract} setHorizontalSpeed(speed : double) : void
     + {abstract} getHorizontalSpeed() : double
     + {abstract} setVerticalSpeed(speed : double) : void
@@ -185,14 +188,13 @@ class GameAnimation {
 }
 
 SpaceInvadersGame o-- "1" ISpriteStore
-SpaceInvadersGame o-- "1" GameMap
+SpaceInvadersGame *-- "1" IAnimatedFactory
 SpaceInvadersGame o-- "*" IAnimated
-SpaceInvadersGame o-- "1" GameAnimation
-SpaceInvadersGame o-- "1" ISpaceInvadersController
+SpaceInvadersGame *-- "1" GameAnimation
+SpaceInvadersGame *-- "1" ISpaceInvadersController
 
 IAnimatedFactory o-- "1" ISpriteStore
-IAnimatedFactory o-- "1" SpaceInvadersGame
-
+IAnimatedFactory *-- "1" SpaceInvadersGame
 IAnimatedFactory --> IAnimated : << crée >>
 
 GameAnimation o-- "*" IAnimated
@@ -202,10 +204,10 @@ GameAnimation o-- "*" IAnimated
 ' --------------------------------- '
 
 abstract class AbstractAnimated implements IAnimated {
-    - {static} MARGIN : int
     # game : SpaceInvadersGame
     # xPosition : DoubleProperty
     # yPosition : DoubleProperty
+    # rotated : DoubleProperty
     # horizontalSpeed : double
     # verticalSpeed : double
     # destroyed : BooleanProperty
@@ -221,6 +223,9 @@ abstract class AbstractAnimated implements IAnimated {
     + setY(yPosition : double) : void
     + getY() : int
     + yProperty() : DoubleProperty
+    + setRotate(double rotate) : void
+    + getRotate() : double
+    + rotateProperty() : DoubleProperty
     + setHorizontalSpeed(speed : double) : void
     + getHorizontalSpeed() : double
     + setVerticalSpeed(speed : double) : void
@@ -262,6 +267,7 @@ class VaisseauAlien extends AbstractAnimated {
 
 class SpaceInvadersController implements ISpaceInvadersController {
     - game : SpaceInvadersGame
+    - spriteStore : ISpriteStore
     - stage : Stage
     - backgroundPane : GridPane
     - animatedPane : Pane
@@ -282,7 +288,8 @@ class SpaceInvadersController implements ISpaceInvadersController {
     + reset() : void
 }
 
-SpaceInvadersController o-- "1" SpaceInvadersGame
+SpaceInvadersController *-- "1" SpaceInvadersGame
+SpaceInvadersController o-- "1" ISpriteStore
 ```
 
 ## Tâches réalisées
@@ -299,3 +306,10 @@ SpaceInvadersController o-- "1" SpaceInvadersGame
 | Intégration des vaisseaux dans la partie   |            |                                               |
 | Gestion du tir allié                       |            | Lucas Vanstraceele                            |
 | Gestion de la fin de partie                |            |                                               |
+
+### Jalon n°2 - TP n°4
+
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
+| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
+| Variantes de déplacement pour les aliens   |                        |            |                                               |
+| Variantes de tir pour les aliens           |                        |            |                                               |
