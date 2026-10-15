@@ -248,8 +248,6 @@ abstract class AbstractAnimated implements IAnimated {
     + equals(obj : Object) : boolean
 }
 
-
-
 AbstractAnimated o-- "1" SpaceInvadersGame
 AbstractAnimated o-- "1" Sprite
 
