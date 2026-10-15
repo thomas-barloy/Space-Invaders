@@ -252,6 +252,16 @@ class VaisseauJoueur extends AbstractAnimated  {
 AbstractAnimated o-- "1" SpaceInvadersGame
 AbstractAnimated o-- "1" Sprite
 
+' ----------------------------'
+' Gestion d'un vaisseau alien '
+' ----------------------------'
+
+class VaisseauAlien extends AbstractAnimated {
+    + VaisseauAlien(game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + onStep(delta : long) : boolean
+    + onCollisionWith(other : IAnimated) : void
+}
+
 ' ----------------- '
 ' Contrôleur JavaFX '
 ' ----------------- '
