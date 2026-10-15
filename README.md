@@ -1,6 +1,6 @@
 # *Space-Invaders* en JavaFX
 
-Chef de projet : Kévin Dubreucq
+Chef de projet : Maxence Beauvais
 
 ## Description
 
@@ -246,6 +246,18 @@ abstract class AbstractAnimated implements IAnimated {
 AbstractAnimated o-- "1" SpaceInvadersGame
 AbstractAnimated o-- "1" Sprite
 
+' ----------------------------'
+' Gestion d'un vaisseau alien '
+' ----------------------------'
+
+class VaisseauAlien extends AbstractAnimated {
+    + VaisseauAlien(game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + onStep(delta : long) : boolean
+    + onCollisionWith(other : IAnimated) : void
+}
+
+AbstractAnimated--*>VaisseauAlien
+
 ' ----------------- '
 ' Contrôleur JavaFX '
 ' ----------------- '
@@ -281,11 +293,11 @@ SpaceInvadersController o-- "1" SpaceInvadersGame
 
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
-| Représentation d'un tir                    |            |                                               |
-| Représentation du vaisseau du joueur       |            |                                               |
-| Représentation d'un vaisseau alien         |            |                                               |
+| Représentation d'un tir                    |            | Kevin Dubreucq                                |
+| Représentation du vaisseau du joueur       |            | Maxence Beauvais                              |
+| Représentation d'un vaisseau alien         |            | Thomas Barloy                                 |
 | Gestion des collisions spécifiques         |            |                                               |
 | Création des différents éléments du jeu    |            |                                               |
 | Intégration des vaisseaux dans la partie   |            |                                               |
-| Gestion du tir allié                       |            |                                               |
+| Gestion du tir allié                       |            | Lucas Vanstraceele                            |
 | Gestion de la fin de partie                |            |                                               |
