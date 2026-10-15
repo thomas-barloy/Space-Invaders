@@ -291,7 +291,7 @@ public final class SpaceInvadersGame {
      * Termine la partie lorsque le joueur est tué.
      */
     public void playerIsDead() {
-        stopMoving();
+        animation.stop();
         controller.gameOver("Vous êtes mort !");
     }
 
@@ -299,7 +299,7 @@ public final class SpaceInvadersGame {
      * Termine la partie lorsque les aliens atteignent la planète.
      */
     public void alienReachedPlanet() {
-        stopMoving();
+        animation.stop();
         controller.gameOver("Les aliens ont atteint la planète !");
     }
 
