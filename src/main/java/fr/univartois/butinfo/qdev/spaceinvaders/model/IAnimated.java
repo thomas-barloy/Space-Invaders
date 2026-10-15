@@ -260,6 +260,12 @@ public interface IAnimated {
      * Réinitialise ou libère certaines ressources lorsque cet objet animé est retiré de
      * l'affichage, sans toutefois être retiré du jeu.
      */
+
+    boolean  isCollidingWithVaisseauAlien(IAnimated other);
+
+    boolean  isCollidingWithTir(IAnimated other);
+
+    boolean isCollidingWithVaisseau(IAnimated other);
     void onDespawn();
 
     /**
