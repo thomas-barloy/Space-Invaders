@@ -263,9 +263,9 @@ abstract class AbstractAnimated implements IAnimated {
 AbstractAnimated o-- "1" SpaceInvadersGame
 AbstractAnimated o-- "1" Sprite
 
-' ----------------------------'
-' Gestion d'un vaisseau alien '
-' ----------------------------'
+' ----------------------'
+' Gestion des vaisseaux '
+' ----------------------'
 
 class VaisseauAlien extends AbstractAnimated {
     + VaisseauAlien(game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite)
