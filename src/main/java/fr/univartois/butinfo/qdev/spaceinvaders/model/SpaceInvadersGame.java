@@ -282,7 +282,7 @@ public final class SpaceInvadersGame {
         // TODO Déclencher un tir, à condition que le délai ait été respecté.
         if(lastShot + SHOT_TEMPORIZATION < System.currentTimeMillis()) {
             lastShot = System.currentTimeMillis();
-            addMoving(factory.createShot(ship.getX(), ship.getY() + 10));
+            addMoving(factory.createShot(ship.getX() + 8, ship.getY() - 30));
         }
     }
 
