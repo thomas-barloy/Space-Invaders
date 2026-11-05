@@ -2,61 +2,60 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model.animated;
 
 import fr.univartois.butinfo.qdev.spaceinvaders.model.IAnimated;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.SpaceInvadersGame;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IMovementStrategy;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IShootStrategy;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 
-public class VaisseauAlien extends AbstractAnimated{
+public class VaisseauAlien extends AbstractAnimated {
 
-    public VaisseauAlien(SpaceInvadersGame game, double xPosition, double yPosition, Sprite sprite){
+    private final IMovementStrategy movementStrategy;
+    private final IShootStrategy shootStrategy;
+
+    public VaisseauAlien(SpaceInvadersGame game, double xPosition, double yPosition, Sprite sprite,
+            IMovementStrategy movementStrategy, IShootStrategy shootStrategy) {
         super(game, xPosition, yPosition, sprite);
-        horizontalSpeed = 75;
-        verticalSpeed = 1;
+        this.horizontalSpeed = 75;
+        this.verticalSpeed = 1;
+        this.movementStrategy = movementStrategy;
+        this.shootStrategy = shootStrategy;
+    }
+
+    public VaisseauAlien(SpaceInvadersGame game, double xPosition, double yPosition, Sprite sprite) {
+        super(game, xPosition, yPosition, sprite);
+        this.horizontalSpeed = 75;
+        this.verticalSpeed = 1;
+        this.movementStrategy = new BasicMovementStrategy();
+        this.shootStrategy = new BasicShootStrategy();
+    }
+
+    public SpaceInvadersGame getGame() {
+        return game;
     }
 
     @Override
     public boolean onStep(long delta) {
-        // On met à jour la position de l'objet sur l'axe x.
-        int limitMaxX = game.getWidth() - getWidth();
-        double newX = xPosition.get() + (getHorizontalSpeed() * delta) / 1000;
-        if ((newX < 0) || (newX > limitMaxX)) {
-            horizontalSpeed = -horizontalSpeed;
-            verticalSpeed *= 1.02;
-            return false;
-        }
-
-        // On met à jour la position de l'objet sur l'axe y.
-        int limitMaxY = game.getHeight() - getHeight();
-        double newY = yPosition.get() + (getVerticalSpeed() * delta) / 1000;
-        if ((newY < 0) || (newY > limitMaxY)) {
-            game.alienReachedPlanet();
-            return false;
-        }
-
-        // L'objet peut être déplacé à sa nouvelle position.
-        xPosition.set(newX);
-        yPosition.set(newY);
-        return true;
+        boolean moved = movementStrategy.computeStep(this, delta);
+        shootStrategy.tryToShoot(this, delta);
+        return moved;
     }
 
     @Override
     public void onCollisionWith(IAnimated other) {
+
     }
 
     @Override
     public boolean isAlien() {
-
         return true;
     }
 
     @Override
     public boolean isTir() {
-
         return false;
     }
 
     @Override
     public boolean isVaisseau() {
-
         return false;
     }
-
 }
