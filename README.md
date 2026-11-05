@@ -93,6 +93,7 @@ class SpaceInvadersGame {
     - ship : IAnimated
     - lastShot : long
     - nbRemainingAliens : int
+    - running : boolean
     - life : IntegerProperty
     - score : IntegerProperty
     - movingObjects : List<IAnimated>
@@ -117,10 +118,13 @@ class SpaceInvadersGame {
     + moveRight() : void
     + stopMoving() : void
     + fireShot() : void
-    + alienIsDead() : void
+    + alienIsDead(alien : IAnimated) : void
     + reducePlayerLife() : void
     + playerIsDead() : void
     + alienReachedPlanet() : void
+    - endGame(message : String) : void
+    + getPlayerX() : int
+    + alienFireShot(x : int, y : int) : void
     + addMoving(object : IAnimated) : void
     + addAnimated(object : IAnimated) : void
     + removeAnimated(object : IAnimated) : void
@@ -155,6 +159,9 @@ interface IAnimated {
     + {abstract} onStep(timeDelta : long) : boolean
     + {abstract} isCollidingWith(other : IAnimated) : boolean
     + {abstract} onCollisionWith(other : IAnimated) : void
+    + {abstract} isAlien() : boolean
+    + {abstract} isTir() : boolean
+    + {abstract} isVaisseau() : boolean
     + {abstract} onDespawn() : void
     + {abstract} onDestruction() : void
     + {abstract} self() : IAnimated
@@ -166,6 +173,7 @@ interface IAnimatedFactory {
     + {abstract} createAlien(x : int, y : int) : IAnimated
     + {abstract} createShip(x : int, y : int) : IAnimated
     + {abstract} createShot(x : int, y : int) : IAnimated
+    + {abstract} createAlienShot(x : int, y : int) : IAnimated
 }
 
 class AnimatedFactory implements IAnimatedFactory {
@@ -178,6 +186,7 @@ class AnimatedFactory implements IAnimatedFactory {
     + createAlien(x : int, y : int) : IAnimated
     + createShip(x : int, y : int) : IAnimated
     + createShot(x : int, y : int) : IAnimated
+    + createAlienShot(x : int, y : int) : IAnimated
 }
 
 interface ISpaceInvadersController {
@@ -272,16 +281,90 @@ AbstractAnimated o-- "1" Sprite
 ' ----------------------'
 
 class VaisseauAlien extends AbstractAnimated {
+    - movementStrategy : IMovementStrategy
+    - shootStrategy : IShootStrategy
+
     + VaisseauAlien(game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + VaisseauAlien(game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite, movementStrategy : IMovementStrategy, shootStrategy : IShootStrategy)
+    + getGame() : SpaceInvadersGame
     + onStep(delta : long) : boolean
     + onCollisionWith(other : IAnimated) : void
+    + isAlien() : boolean
+    + isTir() : boolean
+    + isVaisseau() : boolean
 }
 
 class VaisseauJoueur extends AbstractAnimated  {
     
     + VaisseauJoueur (game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite)
     + onCollisionWith(other : IAnimated) : void
+    + isAlien() : boolean
+    + isTir() : boolean
+    + isVaisseau() : boolean
 }
+
+class Tir extends AbstractAnimated {
+    - {static} VITESSE_VERTICAL_TIR : int
+    - fromAlien : boolean
+
+    + Tir(game : SpaceInvadersGame, xPosition : double, yPosition : double, sprite : Sprite, fromAlien : boolean)
+    + isFromAlien() : boolean
+    + onStep(delta : long) : boolean
+    + onCollisionWith(other : IAnimated) : void
+    + isAlien() : boolean
+    + isTir() : boolean
+    + isVaisseau() : boolean
+}
+
+AnimatedFactory ..> VaisseauAlien : << crée >>
+AnimatedFactory ..> VaisseauJoueur : << crée >>
+AnimatedFactory ..> Tir : << crée >>
+
+' ------------------------------------------------- '
+' Stratégies de déplacement et de tir des aliens (TP4) '
+' ------------------------------------------------- '
+
+interface IMovementStrategy {
+    + {abstract} computeStep(alien : VaisseauAlien, delta : long) : boolean
+}
+
+class BasicMovementStrategy implements IMovementStrategy {
+    + computeStep(alien : VaisseauAlien, delta : long) : boolean
+}
+
+class SmartMovementStrategy implements IMovementStrategy {
+    + computeStep(alien : VaisseauAlien, delta : long) : boolean
+}
+
+class RandomMovementStrategy implements IMovementStrategy {
+    - random : Random
+    + computeStep(alien : VaisseauAlien, delta : long) : boolean
+}
+
+interface IShootStrategy {
+    + {abstract} tryToShoot(alien : VaisseauAlien, delta : long) : void
+}
+
+class BasicShootStrategy implements IShootStrategy {
+    + tryToShoot(alien : VaisseauAlien, delta : long) : void
+}
+
+class RandomShootStrategy implements IShootStrategy {
+    - random : Random
+    + tryToShoot(alien : VaisseauAlien, delta : long) : void
+}
+
+class SmartShootStrategy implements IShootStrategy {
+    - {static} TOLERANCE : int
+    - {static} COOLDOWN : long
+    - sinceLastShot : long
+    + tryToShoot(alien : VaisseauAlien, delta : long) : void
+}
+
+VaisseauAlien o-- "1" IMovementStrategy
+VaisseauAlien o-- "1" IShootStrategy
+IMovementStrategy ..> VaisseauAlien : << déplace >>
+IShootStrategy ..> VaisseauAlien : << fait tirer >>
 
 ' ----------------- '
 ' Contrôleur JavaFX '
