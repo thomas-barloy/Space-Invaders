@@ -3,6 +3,7 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.Tir;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauJoueur;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.*;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 
 public class AnimatedFactory implements IAnimatedFactory {
@@ -26,7 +27,7 @@ public class AnimatedFactory implements IAnimatedFactory {
 
     @Override
     public IAnimated createAlien(int x, int y) {
-        return new VaisseauAlien(game,x,y,spriteStore.getSprite("alien"));
+        return new VaisseauAlien(game,x,y,spriteStore.getSprite("alien"), new SmartMovementStrategy(), new RandomShootStrategy());
     }
 
     @Override
