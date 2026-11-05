@@ -2,6 +2,8 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model.animated;
 
 import fr.univartois.butinfo.qdev.spaceinvaders.model.IAnimated;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.SpaceInvadersGame;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.BasicMovementStrategy;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.BasicShootStrategy;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IMovementStrategy;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IShootStrategy;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
