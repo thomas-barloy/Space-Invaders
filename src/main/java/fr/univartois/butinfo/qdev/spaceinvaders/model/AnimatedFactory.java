@@ -3,6 +3,7 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.Tir;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauJoueur;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.*;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 
 public class AnimatedFactory implements IAnimatedFactory {
@@ -26,7 +27,7 @@ public class AnimatedFactory implements IAnimatedFactory {
 
     @Override
     public IAnimated createAlien(int x, int y) {
-        return new VaisseauAlien(game,x,y,spriteStore.getSprite("alien"));
+        return new VaisseauAlien(game,x,y,spriteStore.getSprite("alien"), new SmartMovementStrategy(), new RandomShootStrategy());
     }
 
     @Override
@@ -36,7 +37,18 @@ public class AnimatedFactory implements IAnimatedFactory {
 
     @Override
     public IAnimated createShot(int x, int y){
-        return new Tir(game,x,y,spriteStore.getSprite("shot"));
+        // Tir du joueur (va vers le haut)
+        Tir shot = new Tir(game, x, y, spriteStore.getSprite("shot"), false);
+        shot.setVerticalSpeed(-300);
+        return shot;
+    }
+
+    @Override
+    public IAnimated createAlienShot(int x, int y) {
+        // Tir de l'alien (va vers le bas)
+        Tir shot = new Tir(game, x, y, spriteStore.getSprite("alien-shot"), true);
+        shot.setVerticalSpeed(300);
+        return shot;
     }
 
 }
