@@ -19,8 +19,6 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
-import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauJoueur;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -123,6 +121,11 @@ public final class SpaceInvadersGame {
      * Le contrôleur du jeu.
      */
     private ISpaceInvadersController controller;
+
+    /**
+     * Indique si une partie est en cours.
+     */
+    private boolean running;
 
     /**
      * Crée une nouvelle instance de SpaceInvadersGame.
@@ -231,6 +234,7 @@ public final class SpaceInvadersGame {
     public void start() {
         initStatistics();
         createAnimated();
+        running = true;
         animation.start();
     }
 
@@ -240,19 +244,13 @@ public final class SpaceInvadersGame {
     private void createAnimated() {
         // On commence par enlever tous les objets animés encore présents.
         clearAnimated();
-        ship = new VaisseauJoueur(this, (double) getRightLimit() /2,getBottomLimit(), spriteStore.getSprite("ship"));
+        // Le vaisseau du joueur et les aliens sont créés via la fabrique.
+        ship = factory.createShip(getRightLimit() / 2, getBottomLimit());
         addMoving(ship);
-        VaisseauAlien alien1 = new VaisseauAlien(this, (double) getRightLimit() /2,getTopLimit(), spriteStore.getSprite("alien"));
-        nbRemainingAliens++;
-        VaisseauAlien alien2 = new VaisseauAlien(this, (double) getRightLimit() /2,getTopLimit() +100, spriteStore.getSprite("alien"));
-        nbRemainingAliens++;
-        VaisseauAlien alien3 = new VaisseauAlien(this, (double) getRightLimit() /2,getTopLimit() +200, spriteStore.getSprite("alien"));
-        nbRemainingAliens++;
-        addMoving(alien1);
-        addMoving(alien2);
-        addMoving(alien3);
-
-        // TODO Créer le vaisseau du joueur et les aliens.
+        for (int i = 0; i < 3; i++) {
+            addMoving(factory.createAlien(getRightLimit() / 2, getTopLimit() + 100 * i));
+            nbRemainingAliens++;
+        }
     }
 
     /**
@@ -336,7 +334,7 @@ public final class SpaceInvadersGame {
         alien.setDestroyed(true);
         removeAnimated(alien);
         if (nbRemainingAliens == 0) {
-            controller.gameOver("Bravo, vous avez gagné !!");
+            endGame("Bravo, vous avez gagné !!");
         }
     }
 
@@ -345,8 +343,11 @@ public final class SpaceInvadersGame {
      */
     public void reducePlayerLife() {
         // TODO Réduire la vie du joueur.
+        if (!running) {
+            return;
+        }
         life.set(life.get() - 1);
-        if (life.get() == 0) {
+        if (life.get() <= 0) {
             playerIsDead();
         }
     }
@@ -355,16 +356,30 @@ public final class SpaceInvadersGame {
      * Termine la partie lorsque le joueur est tué.
      */
     public void playerIsDead() {
-        stopMoving();
-        controller.gameOver("Vous êtes mort !");
+        endGame("Vous êtes mort !");
     }
 
     /**
      * Termine la partie lorsque les aliens atteignent la planète.
      */
     public void alienReachedPlanet() {
+        endGame("Les aliens ont atteint la planète !");
+    }
+
+    /**
+     * Termine la partie en arrêtant l'animation, puis affiche le message de fin.
+     * Cette méthode est sans effet si la partie est déjà terminée.
+     *
+     * @param message Le message à afficher.
+     */
+    private void endGame(String message) {
+        if (!running) {
+            return;
+        }
+        running = false;
+        animation.stop();
         stopMoving();
-        controller.gameOver("Les aliens ont atteint la planète !");
+        controller.gameOver(message);
     }
 
     /**

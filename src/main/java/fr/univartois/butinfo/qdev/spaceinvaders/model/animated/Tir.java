@@ -8,9 +8,24 @@ public class Tir extends AbstractAnimated {
 
     private static final int VITESSE_VERTICAL_TIR = -300;
 
-    public Tir(SpaceInvadersGame game, double xPosition, double yPosition, Sprite sprite) {
+    /**
+     * Indique si ce tir a été lancé par un alien (sinon, il vient du joueur).
+     */
+    private final boolean fromAlien;
+
+    public Tir(SpaceInvadersGame game, double xPosition, double yPosition, Sprite sprite, boolean fromAlien) {
         super(game, xPosition, yPosition, sprite);
+        this.fromAlien = fromAlien;
         this.verticalSpeed = VITESSE_VERTICAL_TIR;
+    }
+
+    /**
+     * Indique si ce tir a été lancé par un alien.
+     *
+     * @return {@code true} si le tir vient d'un alien, {@code false} s'il vient du joueur.
+     */
+    public boolean isFromAlien() {
+        return fromAlien;
     }
 
     @Override
@@ -24,16 +39,21 @@ public class Tir extends AbstractAnimated {
 
     @Override
     public void onCollisionWith(IAnimated other) {
-        if (other.isAlien()) {
+        if (isDestroyed() || other.isDestroyed()) {
+            return;
+        }
+        if (!fromAlien && other.isAlien()) {
+            // Un tir du joueur détruit les aliens.
             game.alienIsDead(other);
             game.removeAnimated(this);
-        }
-        if (other.isTir()) {
+        } else if (fromAlien && other.isVaisseau()) {
+            // Un tir d'alien blesse le joueur, et disparaît.
+            game.reducePlayerLife();
+            game.removeAnimated(this);
+        } else if (other instanceof Tir tir && tir.fromAlien != fromAlien) {
+            // Un tir du joueur et un tir d'alien s'annulent.
             game.removeAnimated(other);
             game.removeAnimated(this);
-        }
-        if (other.isVaisseau()) {
-            game.reducePlayerLife();
         }
     }
 
@@ -44,13 +64,12 @@ public class Tir extends AbstractAnimated {
 
     @Override
     public boolean isTir() {
-        return false;
+        return true;
     }
 
     @Override
     public boolean isVaisseau() {
         return false;
     }
-
 
 }

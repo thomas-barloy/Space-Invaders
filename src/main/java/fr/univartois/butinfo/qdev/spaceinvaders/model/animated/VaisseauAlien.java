@@ -17,7 +17,7 @@ public class VaisseauAlien extends AbstractAnimated {
             IMovementStrategy movementStrategy, IShootStrategy shootStrategy) {
         super(game, xPosition, yPosition, sprite);
         this.horizontalSpeed = 75;
-        this.verticalSpeed = 1;
+        this.verticalSpeed = 15;
         this.movementStrategy = movementStrategy;
         this.shootStrategy = shootStrategy;
     }
@@ -25,7 +25,7 @@ public class VaisseauAlien extends AbstractAnimated {
     public VaisseauAlien(SpaceInvadersGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
         this.horizontalSpeed = 75;
-        this.verticalSpeed = 1;
+        this.verticalSpeed = 15;
         this.movementStrategy = new BasicMovementStrategy();
         this.shootStrategy = new BasicShootStrategy();
     }

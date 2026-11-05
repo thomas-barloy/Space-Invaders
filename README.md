@@ -331,10 +331,10 @@ SpaceInvadersController o-- "1" ISpriteStore
 
 ### Jalon n°2 - TP n°4
 
-| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ |-------------------| ---------- | --------------------------------------------- |
-| Variantes de déplacement pour les aliens   | Stratégie         |            |                                               |
-| Variantes de tir pour les aliens           | Stratégie                  |            |                                               |
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                          |
+| ------------------------------------------ |-------------------|------------|------------------------------------|
+| Variantes de déplacement pour les aliens   | Stratégie         | Oui        | Lucas Vanstraceele, Kévin Dubreucq |
+| Variantes de tir pour les aliens           | Stratégie                  | Oui        | Maxence Beauvais, Thomas Barloy    |
 
 ### Jalon n°3 - TP n°5
 
