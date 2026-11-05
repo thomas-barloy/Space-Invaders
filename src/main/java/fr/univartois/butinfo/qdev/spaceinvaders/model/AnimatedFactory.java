@@ -36,7 +36,18 @@ public class AnimatedFactory implements IAnimatedFactory {
 
     @Override
     public IAnimated createShot(int x, int y){
-        return new Tir(game,x,y,spriteStore.getSprite("shot"));
+        // Tir du joueur (va vers le haut)
+        Tir shot = new Tir(game, x, y, spriteStore.getSprite("shot"));
+        shot.setVerticalSpeed(-300);
+        return shot;
+    }
+
+    @Override
+    public IAnimated createAlienShot(int x, int y) {
+        // Tir de l'alien (va vers le bas)
+        Tir shot = new Tir(game, x, y, spriteStore.getSprite("shot"));
+        shot.setVerticalSpeed(300);
+        return shot;
     }
 
 }

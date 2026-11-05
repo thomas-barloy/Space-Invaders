@@ -75,4 +75,14 @@ public interface IAnimatedFactory {
      */
     IAnimated createShot(int x, int y);
 
+    /**
+     * Crée un nouvel objet animé représentant un tir d'alien.
+     *
+     * @param x La position initiale de l'objet en x.
+     * @param y La position initiale de l'objet en y.
+     *
+     * @return Le tir d'alien qui a été créé.
+     */
+    IAnimated createAlienShot(int x, int y);
+
 }

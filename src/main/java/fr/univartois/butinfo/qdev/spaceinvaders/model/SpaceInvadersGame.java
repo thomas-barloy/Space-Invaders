@@ -411,4 +411,18 @@ public final class SpaceInvadersGame {
         animatedObjects.clear();
         movingObjects.clear();
     }
+
+    /**
+     * Permet de récupérer la position en X du joueur.
+     */
+    public int getPlayerX() {
+        return ship != null ? ship.getX() : 0;
+    }
+
+    /**
+     * Déclenche un tir ennemi depuis un alien.
+     */
+    public void alienFireShot(int x, int y) {
+        addMoving(factory.createAlienShot(x, y));
+    }
 }
