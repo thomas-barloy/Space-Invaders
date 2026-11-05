@@ -332,9 +332,9 @@ SpaceInvadersController o-- "1" ISpriteStore
 ### Jalon n°2 - TP n°4
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de déplacement pour les aliens   |                        |            |                                               |
-| Variantes de tir pour les aliens           |                        |            |                                               |
+| ------------------------------------------ |-------------------| ---------- | --------------------------------------------- |
+| Variantes de déplacement pour les aliens   | Stratégie         |            |                                               |
+| Variantes de tir pour les aliens           | Stratégie                  |            |                                               |
 
 ### Jalon n°3 - TP n°5
 
