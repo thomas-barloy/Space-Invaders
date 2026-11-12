@@ -338,19 +338,9 @@ public final class SpaceInvadersGame {
         }
     }
 
-    /**
-     * Réduit la vie du joueur, et interrompt la partie si elle atteint 0.
-     */
-    public void reducePlayerLife() {
-        // TODO Réduire la vie du joueur.
-        if (!running) {
-            return;
-        }
-        life.set(life.get() - 1);
-        if (life.get() <= 0) {
-            playerIsDead();
-        }
-    }
+    public void addPlayerLife() { life.set(life.get() + 1); }
+
+    public IntegerProperty lifeProperty() { return life; }
 
     /**
      * Termine la partie lorsque le joueur est tué.

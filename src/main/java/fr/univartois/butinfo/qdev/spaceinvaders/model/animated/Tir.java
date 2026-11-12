@@ -42,17 +42,16 @@ public class Tir extends AbstractAnimated {
         if (isDestroyed() || other.isDestroyed()) {
             return;
         }
-        if (!fromAlien && other.isAlien()) {
-            // Un tir du joueur détruit les aliens.
-            game.alienIsDead(other);
-            game.removeAnimated(this);
-        } else if (fromAlien && other.isVaisseau()) {
-            // Un tir d'alien blesse le joueur, et disparaît.
-            game.reducePlayerLife();
-            game.removeAnimated(this);
-        } else if (other instanceof Tir tir && tir.fromAlien != fromAlien) {
-            // Un tir du joueur et un tir d'alien s'annulent.
-            game.removeAnimated(other);
+        if (other instanceof Tir tir) {
+            if (tir.fromAlien != fromAlien) {
+                // Un tir du joueur et un tir d'alien s'annulent.
+                game.removeAnimated(other);
+                game.removeAnimated(this);
+            }
+
+        } else if (fromAlien ? (other.isVaisseau() || other.isMur()) : other.isAlien()) {
+            // Le tir touche une cible : celle-ci réagit au coup, et le tir disparaît.
+            other.onHit();
             game.removeAnimated(this);
         }
     }
