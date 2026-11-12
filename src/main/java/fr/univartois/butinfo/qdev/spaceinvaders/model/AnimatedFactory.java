@@ -1,5 +1,9 @@
 package fr.univartois.butinfo.qdev.spaceinvaders.model;
 
+import java.util.Random;
+
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.BonusInvulnerabilite;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.BonusVie;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.Tir;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauJoueur;
@@ -8,6 +12,11 @@ import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.*;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 
 public class AnimatedFactory implements IAnimatedFactory {
+
+    private static final int ALIEN_LIFE = 3;
+
+    private final Random random = new Random();
+
     private ISpriteStore spriteStore;
     private SpaceInvadersGame game;
 
@@ -30,13 +39,15 @@ public class AnimatedFactory implements IAnimatedFactory {
     public IAnimated createAlien(int x, int y) {
         var alien = new VaisseauAlien(game, x, y, spriteStore.getSprite("alien"),
                 new SmartMovementStrategy(), new RandomShootStrategy());
-        return new LifeDecorator(alien, 3, () -> game.alienIsDead(alien));
+        // L'alien est décoré pour avoir des points de vie : il meurt quand ils tombent à 0.
+        return new LifeDecorator(alien, ALIEN_LIFE, () -> game.alienIsDead(alien));
     }
 
     @Override
     public IAnimated createShip(int x, int y) {
         var ship = new VaisseauJoueur(game, x, y, spriteStore.getSprite("ship"),
                 spriteStore.getSprite("ship-invulnerable"));
+        // La vie du joueur est la propriété du jeu (affichée dans la vue).
         return new LifeDecorator(ship, game.lifeProperty(), game::playerIsDead);
     }
 
@@ -54,6 +65,14 @@ public class AnimatedFactory implements IAnimatedFactory {
         Tir shot = new Tir(game, x, y, spriteStore.getSprite("alien-shot"), true);
         shot.setVerticalSpeed(300);
         return shot;
+    }
+
+    @Override
+    public IAnimated createBonus(int x, int y) {
+        if (random.nextBoolean()) {
+            return new BonusVie(game, x, y, spriteStore.getSprite("bonus-life"));
+        }
+        return new BonusInvulnerabilite(game, x, y, spriteStore.getSprite("bonus-shield"));
     }
 
 }

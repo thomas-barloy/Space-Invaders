@@ -85,4 +85,24 @@ public interface IAnimatedFactory {
      */
     IAnimated createAlienShot(int x, int y);
 
+    /**
+     * Crée un bonus (choisi aléatoirement) en haut de l'écran.
+     *
+     * @param x La position en x du bonus.
+     * @param y La position en y du bonus.
+     *
+     * @return Le bonus créé.
+     */
+    IAnimated createBonus(int x, int y);
+
+    /**
+     * Crée un mur de protection.
+     *
+     * @param x La position en x du mur.
+     * @param y La position en y du mur.
+     *
+     * @return Le mur créé.
+     */
+    IAnimated createWall(int x, int y);
+
 }
