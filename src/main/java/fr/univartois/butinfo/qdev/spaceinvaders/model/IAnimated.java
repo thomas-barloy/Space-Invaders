@@ -16,6 +16,8 @@
 
 package fr.univartois.butinfo.qdev.spaceinvaders.model;
 
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.Tir;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
@@ -280,6 +282,11 @@ public interface IAnimated {
      *
      * @return L'objet réel.
      */
+
+    void collideWithAlien(VaisseauAlien alien);
+
+    void collideWithShot(Tir shot);
+
     IAnimated self();
 
 }
