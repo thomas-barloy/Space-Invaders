@@ -17,6 +17,7 @@
 package fr.univartois.butinfo.qdev.spaceinvaders.model;
 
 import java.util.List;
+import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
@@ -125,6 +126,8 @@ public final class SpaceInvadersGame {
     /**
      * Indique si une partie est en cours.
      */
+    private final Random random = new Random();
+
     private boolean running;
 
     /**
@@ -253,9 +256,6 @@ public final class SpaceInvadersGame {
         }
     }
 
-    /**
-     * Initialise les statistiques de cette partie.
-     */
     private void initStatistics() {
         life.set(3);
         score.set(0);
@@ -285,7 +285,8 @@ public final class SpaceInvadersGame {
      * @see #onStep(long)
      */
     private void dropBonus() {
-        // TODO Complétez cette méthode pour faire apparaître un bonus.
+        int x = getLeftLimit() + random.nextInt(getRightLimit() - getLeftLimit() - spriteStore.getSpriteSize());
+        addMoving(factory.createBonus(x, getTopLimit()));
     }
 
     /**
@@ -338,9 +339,21 @@ public final class SpaceInvadersGame {
         }
     }
 
-    public void addPlayerLife() { life.set(life.get() + 1); }
+    /**
+     * Donne un point de vie supplémentaire au joueur (bonus de vie).
+     */
+    public void addPlayerLife() {
+        life.set(life.get() + 1);
+    }
 
-    public IntegerProperty lifeProperty() { return life; }
+    /**
+     * Donne la propriété contenant les points de vie du joueur.
+     *
+     * @return Les points de vie du joueur.
+     */
+    public IntegerProperty lifeProperty() {
+        return life;
+    }
 
     /**
      * Termine la partie lorsque le joueur est tué.
