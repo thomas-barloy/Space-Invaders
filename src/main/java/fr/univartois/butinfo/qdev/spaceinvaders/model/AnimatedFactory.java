@@ -4,10 +4,12 @@ import java.util.Random;
 
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.BonusInvulnerabilite;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.BonusVie;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.Mur;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.Tir;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauJoueur;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.decorator.LifeDecorator;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.state.MurIntact;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.*;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 
@@ -73,6 +75,11 @@ public class AnimatedFactory implements IAnimatedFactory {
             return new BonusVie(game, x, y, spriteStore.getSprite("bonus-life"));
         }
         return new BonusInvulnerabilite(game, x, y, spriteStore.getSprite("bonus-shield"));
+    }
+
+    @Override
+    public IAnimated createWall(int x, int y) {
+        return new Mur(game, x, y, new MurIntact(spriteStore));
     }
 
 }
