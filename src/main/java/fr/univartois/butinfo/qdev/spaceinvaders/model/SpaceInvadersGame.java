@@ -250,9 +250,27 @@ public final class SpaceInvadersGame {
         // Le vaisseau du joueur et les aliens sont créés via la fabrique.
         ship = factory.createShip(getRightLimit() / 2, getBottomLimit());
         addMoving(ship);
+        createWalls();
         for (int i = 0; i < 3; i++) {
             addMoving(factory.createAlien(getRightLimit() / 2, getTopLimit() + 100 * i));
             nbRemainingAliens++;
+        }
+    }
+
+    /**
+     * Initialise les statistiques de cette partie.
+     */
+    private void createWalls() {
+        int nbGroups = 4;
+        int blocksPerGroup = 3;
+        int blockSize = spriteStore.getSpriteSize();
+        int spacing = getRightLimit() / nbGroups;
+        int y = getBottomLimit() - 70;
+        for (int g = 0; g < nbGroups; g++) {
+            int startX = g * spacing + (spacing - blocksPerGroup * blockSize) / 2;
+            for (int b = 0; b < blocksPerGroup; b++) {
+                addAnimated(factory.createWall(startX + b * blockSize, y));
+            }
         }
     }
 
