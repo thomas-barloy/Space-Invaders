@@ -283,6 +283,10 @@ public interface IAnimated {
      * @return L'objet réel.
      */
 
+    boolean isMur();
+    boolean isVulnerable();
+    void onHit();
+
     IAnimated self();
 
 }
