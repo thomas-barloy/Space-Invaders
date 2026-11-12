@@ -283,10 +283,6 @@ public interface IAnimated {
      * @return L'objet réel.
      */
 
-    void collideWithAlien(VaisseauAlien alien);
-
-    void collideWithShot(Tir shot);
-
     IAnimated self();
 
 }
