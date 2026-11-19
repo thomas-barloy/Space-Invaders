@@ -49,7 +49,7 @@ public final class SpaceInvadersApplication extends Application {
     private static final int GAME_HEIGHT = 720;
 
     private static final AnimatedFactory ANIMATED_FACTORY = new AnimatedFactory();
-    private static final SpriteStore SPRITE_STORE = new SpriteStore();
+    private static final SpriteStore SPRITE_STORE = SpriteStore.getInstance();
 
     /*
      * (non-Javadoc)

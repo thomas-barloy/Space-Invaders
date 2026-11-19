@@ -395,7 +395,7 @@ class SpaceInvadersController implements ISpaceInvadersController {
 
 SpaceInvadersController *-- "1" SpaceInvadersGame
 SpaceInvadersController o-- "1" ISpriteStore
-```
+``` 
 
 ## Tâches réalisées
 
@@ -436,14 +436,14 @@ SpaceInvadersController o-- "1" ISpriteStore
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Définition d'un seul `SpriteStore`                     |                        |            |                                               |
-| Définition d'une seule instance quand c'est possible   |                        |            |                                               |
-| Implémentation du déplacement des aliens en escadrille |                        |            |                                               |
-| Implémentation du changement de déplacement des aliens |                        |            |                                               |
-| Implémentation du changement de tir des aliens         |                        |            |                                               |
-| Implémentation des différents niveau du jeu            |                        |            |                                               |
+| Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)        |
+| ------------------------------------------------------ |------------------------| ---------- |------------------|
+| Définition d'un seul `SpriteStore`                     | Singleton              |            | Maxence Beauvais |
+| Définition d'une seule instance quand c'est possible   |                        |            |                  |
+| Implémentation du déplacement des aliens en escadrille |                        |            |                  |
+| Implémentation du changement de déplacement des aliens |                        |            |                  |
+| Implémentation du changement de tir des aliens         |                        |            |                  |
+| Implémentation des différents niveau du jeu            |                        |            |                  |
 
 ### Jalon n°5 - TP n°7
 
