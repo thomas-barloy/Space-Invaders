@@ -415,7 +415,7 @@ class SpaceInvadersController implements ISpaceInvadersController {
 
 SpaceInvadersController *-- "1" SpaceInvadersGame
 SpaceInvadersController o-- "1" ISpriteStore
-```
+``` 
 
 ## Tâches réalisées
 
@@ -458,7 +458,7 @@ SpaceInvadersController o-- "1" ISpriteStore
 
 | Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)          |
 | ------------------------------------------------------ | ---------------------- | ---------- |--------------------|
-| Définition d'un seul `SpriteStore`                     |                        |            |                    |
+| Définition d'un seul `SpriteStore`                     | Singleton              | Oui        | Maxence Beauvais   |
 | Définition d'une seule instance quand c'est possible   |                        |            |                    |
 | Implémentation du déplacement des aliens en escadrille |                        |            |                    |
 | Implémentation du changement de déplacement des aliens | Composite              | Oui        | Lucas Vanstraceele |
