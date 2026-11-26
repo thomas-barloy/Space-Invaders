@@ -218,6 +218,15 @@ public final class SpaceInvadersGame {
     }
 
     /**
+     * Donne le nombre d'aliens encore vivants.
+     *
+     * @return Le nombre d'aliens restants.
+     */
+    public int getNbRemainingAliens() {
+        return nbRemainingAliens;
+    }
+
+    /**
      * Prépare une partie de Space-Invaders sur le contrôleur de l'application.
      */
     public void prepare() {

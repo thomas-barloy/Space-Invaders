@@ -40,7 +40,9 @@ public class AnimatedFactory implements IAnimatedFactory {
     @Override
     public IAnimated createAlien(int x, int y) {
         var alien = new VaisseauAlien(game, x, y, spriteStore.getSprite("alien"),
-                new SmartMovementStrategy(), new RandomShootStrategy());
+                new RandomCompositeMovementStrategy(new BasicMovementStrategy(),
+                        new SmartMovementStrategy(), new RandomMovementStrategy()),
+                new RandomShootStrategy());
         // L'alien est décoré pour avoir des points de vie : il meurt quand ils tombent à 0.
         return new LifeDecorator(alien, ALIEN_LIFE, () -> game.alienIsDead(alien));
     }
