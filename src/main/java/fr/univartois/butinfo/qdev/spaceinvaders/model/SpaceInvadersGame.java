@@ -35,6 +35,8 @@ import javafx.beans.property.SimpleIntegerProperty;
  */
 public final class SpaceInvadersGame {
 
+    private static SpaceInvadersGame INSTANCE;
+
     /**
      * La vitesse du vaisseau du joueur lorsqu'il se déplace (en pixels/s).
      */
@@ -142,7 +144,7 @@ public final class SpaceInvadersGame {
      * @param factory L'instance de {@link IAnimatedFactory} permettant de créer les
      *        objets du jeu.
      */
-    public SpaceInvadersGame(int width, int height, ISpriteStore spriteStore,
+    private SpaceInvadersGame(int width, int height, ISpriteStore spriteStore,
             IAnimatedFactory factory) {
         this.width = width;
         this.height = height;
@@ -460,5 +462,12 @@ public final class SpaceInvadersGame {
      */
     public void alienFireShot(int x, int y) {
         addMoving(factory.createAlienShot(x, y));
+    }
+
+    public static SpaceInvadersGame getInstance(int width, int height, ISpriteStore spriteStore,IAnimatedFactory factory) {
+        if(INSTANCE == null) {
+            INSTANCE = new SpaceInvadersGame(width,height,spriteStore,factory);
+        }
+        return INSTANCE;
     }
 }

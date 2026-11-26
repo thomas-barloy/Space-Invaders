@@ -66,7 +66,7 @@ public final class SpaceInvadersApplication extends Application {
 
         // On crée ensuite le jeu, et on le lie au contrôleur.
         // TODO Utiliser ici la bonne factory pour créer les objets du jeu.
-        var game = new SpaceInvadersGame(GAME_WIDTH, GAME_HEIGHT, SPRITE_STORE, ANIMATED_FACTORY);
+        var game = SpaceInvadersGame.getInstance(GAME_WIDTH, GAME_HEIGHT, SPRITE_STORE, ANIMATED_FACTORY);
         ANIMATED_FACTORY.setGame(game);
         ANIMATED_FACTORY.setSpriteStore(SPRITE_STORE);
         controller.setGame(game);
