@@ -118,6 +118,7 @@ class SpaceInvadersGame {
     + moveRight() : void
     + stopMoving() : void
     + fireShot() : void
+    + getNbRemainingAliens() : int
     + alienIsDead(alien : IAnimated) : void
     + reducePlayerLife() : void
     + playerIsDead() : void
@@ -361,6 +362,25 @@ class SmartShootStrategy implements IShootStrategy {
     + tryToShoot(alien : VaisseauAlien, delta : long) : void
 }
 
+abstract class AbstractCompositeMovementStrategy implements IMovementStrategy {
+    # strategies : List<IMovementStrategy>
+    + computeStep(alien : VaisseauAlien, delta : long) : boolean
+    # {abstract} selectStrategy(alien : VaisseauAlien) : IMovementStrategy
+    # afterStep(alien : VaisseauAlien, moved : boolean) : void
+}
+
+class RandomCompositeMovementStrategy extends AbstractCompositeMovementStrategy {
+    - random : Random
+    - current : int
+}
+
+class HalfScreenCompositeMovementStrategy extends AbstractCompositeMovementStrategy
+class RemainingAliensCompositeMovementStrategy extends AbstractCompositeMovementStrategy {
+    - threshold : int
+}
+
+AbstractCompositeMovementStrategy o-- "1..*" IMovementStrategy
+
 VaisseauAlien o-- "1" IMovementStrategy
 VaisseauAlien o-- "1" IShootStrategy
 IMovementStrategy ..> VaisseauAlien : << déplace >>
@@ -436,14 +456,14 @@ SpaceInvadersController o-- "1" ISpriteStore
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Définition d'un seul `SpriteStore`                     |                        |            |                                               |
-| Définition d'une seule instance quand c'est possible   |                        |            |                                               |
-| Implémentation du déplacement des aliens en escadrille |                        |            |                                               |
-| Implémentation du changement de déplacement des aliens |                        |            |                                               |
-| Implémentation du changement de tir des aliens         |                        |            |                                               |
-| Implémentation des différents niveau du jeu            |                        |            |                                               |
+| Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)          |
+| ------------------------------------------------------ | ---------------------- | ---------- |--------------------|
+| Définition d'un seul `SpriteStore`                     |                        |            |                    |
+| Définition d'une seule instance quand c'est possible   |                        |            |                    |
+| Implémentation du déplacement des aliens en escadrille |                        |            |                    |
+| Implémentation du changement de déplacement des aliens | Composite              | Oui        | Lucas Vanstraceele |
+| Implémentation du changement de tir des aliens         |                        |            |                    |
+| Implémentation des différents niveau du jeu            |                        |            |                    |
 
 ### Jalon n°5 - TP n°7
 
