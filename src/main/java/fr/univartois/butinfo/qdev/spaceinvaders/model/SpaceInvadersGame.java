@@ -306,8 +306,8 @@ public final class SpaceInvadersGame {
     }
 
     private void createSquadron() {
-        int rows = 3;
-        int columns = 6;
+        int rows = factory.getSquadronRows();
+        int columns = factory.getSquadronColumns();
         int spacing = spriteStore.getSpriteSize() + 20;
         int startX = getRightLimit() / 2 - (columns * spacing) / 2;
 
