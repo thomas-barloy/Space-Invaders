@@ -456,14 +456,14 @@ SpaceInvadersController o-- "1" ISpriteStore
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)          |
-| ------------------------------------------------------ |------------------------| ---------- |--------------------|
-| Définition d'un seul `SpriteStore`                     | Singleton              | Oui        | Maxence Beauvais   |
-| Définition d'une seule instance quand c'est possible   | Singleton              | Oui        | Maxence Beauvais   |
-| Implémentation du déplacement des aliens en escadrille |                        |            |                    |
+| Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)         |
+| ------------------------------------------------------ |------------------------|------------|-------------------|
+| Définition d'un seul `SpriteStore`                     | Singleton              | Oui        | Maxence Beauvais  |
+| Définition d'une seule instance quand c'est possible   | Singleton              | Oui        | Maxence Beauvais  |
+| Implémentation du déplacement des aliens en escadrille | Composite              | Oui        | Thomas Barloy     |
 | Implémentation du changement de déplacement des aliens | Composite              | Oui        | Lucas Vanstraceele |
-| Implémentation du changement de tir des aliens         |Composite              | Oui        | Kévin DUBREUCQ |
-| Implémentation des différents niveau du jeu            | Abstract Factory       | Oui           | Maxence Beauvais   |
+| Implémentation du changement de tir des aliens         | Composite              | Oui        | Kévin DUBREUCQ    |
+| Implémentation des différents niveau du jeu            | Abstract Factory       | Oui        | Maxence Beauvais  |
 
 ### Jalon n°5 - TP n°7
 
