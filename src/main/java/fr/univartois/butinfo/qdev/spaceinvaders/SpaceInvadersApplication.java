@@ -17,10 +17,14 @@
 package fr.univartois.butinfo.qdev.spaceinvaders;
 
 import java.io.IOException;
+import java.util.List;
 
 import fr.univartois.butinfo.qdev.spaceinvaders.controller.SpaceInvadersController;
-import fr.univartois.butinfo.qdev.spaceinvaders.model.AnimatedFactory;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.SpaceInvadersGame;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.factory.IGameElementFactory;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.factory.Level1Factory;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.factory.Level2Factory;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.factory.Level3Factory;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -48,8 +52,16 @@ public final class SpaceInvadersApplication extends Application {
      */
     private static final int GAME_HEIGHT = 720;
 
-    private static final AnimatedFactory ANIMATED_FACTORY = new AnimatedFactory();
+    /**
+     * L'unique instance de {@link SpriteStore} fournissant les sprites du jeu.
+     */
     private static final SpriteStore SPRITE_STORE = SpriteStore.getInstance();
+
+    /**
+     * Les fabriques des différents niveaux, de plus en plus difficiles.
+     */
+    private static final List<IGameElementFactory> LEVELS = List.of(
+            new Level1Factory(), new Level2Factory(), new Level3Factory());
 
     /*
      * (non-Javadoc)
@@ -65,10 +77,8 @@ public final class SpaceInvadersApplication extends Application {
         controller.setStage(stage);
 
         // On crée ensuite le jeu, et on le lie au contrôleur.
-        // TODO Utiliser ici la bonne factory pour créer les objets du jeu.
-        var game = SpaceInvadersGame.getInstance(GAME_WIDTH, GAME_HEIGHT, SPRITE_STORE, ANIMATED_FACTORY);
-        ANIMATED_FACTORY.setGame(game);
-        ANIMATED_FACTORY.setSpriteStore(SPRITE_STORE);
+        // Le jeu se charge de configurer lui-même les fabriques de niveau.
+        var game = SpaceInvadersGame.getInstance(GAME_WIDTH, GAME_HEIGHT, SPRITE_STORE, LEVELS);
         controller.setGame(game);
         game.setController(controller);
         game.prepare();
