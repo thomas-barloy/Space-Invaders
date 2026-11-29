@@ -98,5 +98,10 @@ public class AnimatedFactory implements IAnimatedFactory {
         return new Mur(game, x, y, new MurIntact(spriteStore));
     }
 
-
+    @Override
+    public IAnimated createSquadronAlien(int x, int y) {
+        IAnimated alien = new VaisseauAlien(game, x, y, spriteStore.getSprite("alien"),
+                new SquadronMovementStrategy(), new RandomShootStrategy());
+        return new LifeDecorator(alien, ALIEN_LIFE, () -> game.alienIsDead(alien));
+    }
 }
