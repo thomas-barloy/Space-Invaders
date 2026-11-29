@@ -15,6 +15,7 @@ import fr.univartois.butinfo.qdev.spaceinvaders.model.decorator.LifeDecorator;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.state.MurIntact;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IMovementStrategy;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IShootStrategy;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.SquadronMovementStrategy;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 
@@ -183,12 +184,19 @@ public abstract class AbstractGameElementFactory implements IGameElementFactory 
      */
     @Override
     public IAnimated createAlien(int x, int y) {
-        checkReady();
-        var alien = new VaisseauAlien(game, x, y, sprite(SPRITE_ALIEN),
-                createMovementStrategy(), createShootStrategy());
+        return buildAlien(x, y, createMovementStrategy());
+    }
 
-        // L'alien est décoré pour avoir des points de vie : il meurt quand ils tombent à 0.
-        return new LifeDecorator(alien, getAlienLife(), () -> game.alienIsDead(alien));
+    /*
+     * (non-Javadoc)
+     *
+     * @see fr.univartois.butinfo.qdev.spaceinvaders.model.factory.IGameElementFactory#
+     * createSquadronAlien(int, int)
+     */
+    @Override
+    public IAnimated createSquadronAlien(int x, int y) {
+        // Dans une escadrille, c'est l'escadrille qui gère la vitesse des aliens.
+        return buildAlien(x, y, new SquadronMovementStrategy());
     }
 
     /*
@@ -260,6 +268,39 @@ public abstract class AbstractGameElementFactory implements IGameElementFactory 
     public IAnimated createWall(int x, int y) {
         checkReady();
         return new Mur(game, x, y, new MurIntact(spriteStore));
+    }
+
+    /**
+     * Donne le jeu dans lequel cette fabrique crée les éléments.
+     * Les sous-classes peuvent en avoir besoin pour configurer leurs stratégies
+     * (par exemple, avec la largeur de l'écran).
+     *
+     * @return Le jeu.
+     *
+     * @throws IllegalStateException Si le jeu n'a pas été renseigné.
+     */
+    protected final SpaceInvadersGame getGame() {
+        checkReady();
+        return game;
+    }
+
+    /**
+     * Crée un alien avec la stratégie de déplacement donnée, la stratégie de tir et
+     * la vie propres au niveau.
+     *
+     * @param x La position initiale de l'alien en x.
+     * @param y La position initiale de l'alien en y.
+     * @param movementStrategy La stratégie de déplacement de l'alien.
+     *
+     * @return L'alien créé, décoré pour avoir des points de vie.
+     */
+    private IAnimated buildAlien(int x, int y, IMovementStrategy movementStrategy) {
+        checkReady();
+        var alien = new VaisseauAlien(game, x, y, sprite(SPRITE_ALIEN),
+                movementStrategy, createShootStrategy());
+
+        // L'alien est décoré pour avoir des points de vie : il meurt quand ils tombent à 0.
+        return new LifeDecorator(alien, getAlienLife(), () -> game.alienIsDead(alien));
     }
 
     /**
