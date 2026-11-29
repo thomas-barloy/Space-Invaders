@@ -459,7 +459,7 @@ SpaceInvadersController o-- "1" ISpriteStore
 | Fonctionnalité                                         | Patron de Conception ? | Terminée ? | Auteur(s)          |
 | ------------------------------------------------------ |------------------------| ---------- |--------------------|
 | Définition d'un seul `SpriteStore`                     | Singleton              | Oui        | Maxence Beauvais   |
-| Définition d'une seule instance quand c'est possible   |                        |            |                    |
+| Définition d'une seule instance quand c'est possible   | Singleton              | Oui        | Maxence Beauvais   |
 | Implémentation du déplacement des aliens en escadrille |                        |            |                    |
 | Implémentation du changement de déplacement des aliens | Composite              | Oui        | Lucas Vanstraceele |
 | Implémentation du changement de tir des aliens         |Composite              | Oui        | Kévin DUBREUCQ |
