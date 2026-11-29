@@ -7,7 +7,7 @@ import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IShootStrategy;
 
 /**
  * La classe Level1Factory crée les éléments du niveau 1 (le plus facile) :
- * peu d'aliens, qui ne tirent pas, se déplacent simplement et meurent en un coup.
+ * une petite escadrille d'aliens qui ne tirent pas, se déplacent simplement et meurent en un coup.
  * Les bonus sont fréquents et plutôt des bonus de vie.
  *
  * @author Maxence Beauvais
@@ -17,9 +17,14 @@ import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IShootStrategy;
 public class Level1Factory extends AbstractGameElementFactory {
 
     /**
-     * Le nombre d'aliens de ce niveau.
+     * Le nombre de rangées d'aliens de l'escadrille de ce niveau.
      */
-    private static final int ALIEN_COUNT = 3;
+    private static final int SQUADRON_ROWS = 2;
+
+    /**
+     * Le nombre de colonnes d'aliens de l'escadrille de ce niveau.
+     */
+    private static final int SQUADRON_COLUMNS = 4;
 
     /**
      * Le nombre de points de vie d'un alien de ce niveau.
@@ -57,8 +62,13 @@ public class Level1Factory extends AbstractGameElementFactory {
     }
 
     @Override
-    public int getAlienCount() {
-        return ALIEN_COUNT;
+    public int getSquadronRows() {
+        return SQUADRON_ROWS;
+    }
+
+    @Override
+    public int getSquadronColumns() {
+        return SQUADRON_COLUMNS;
     }
 
     @Override
