@@ -36,11 +36,20 @@ import javafx.scene.image.Image;
  */
 public final class SpriteStore implements ISpriteStore {
 
+
+    private static final SpriteStore INSTANCE = new SpriteStore();
+
     /**
      * La {@link Map} permettant de conserver en cache les différentes instances de
      * {@link Sprite} déjà chargées.
      */
     private final Map<String, Sprite> spriteCache = new HashMap<>();
+
+    private SpriteStore() {}
+
+    public static SpriteStore getInstance() {
+        return INSTANCE;
+    }
 
     /*
      * (non-Javadoc)

@@ -19,7 +19,7 @@ public class RandomMovementStrategy implements IMovementStrategy {
         }
 
         int limitMaxX = alien.getGame().getWidth() - alien.getWidth();
-        double newX = alien.getX() + (alien.getHorizontalSpeed() * delta) / 1000;
+        double newX = alien.xProperty().get() + (alien.getHorizontalSpeed() * delta) / 1000;
         if ((newX < 0) || (newX > limitMaxX)) {
             alien.setHorizontalSpeed(-alien.getHorizontalSpeed());
             alien.setVerticalSpeed(alien.getVerticalSpeed() * 1.02);
@@ -27,7 +27,7 @@ public class RandomMovementStrategy implements IMovementStrategy {
         }
 
         int limitMaxY = alien.getGame().getHeight() - alien.getHeight();
-        double newY = alien.getY() + (alien.getVerticalSpeed() * delta) / 1000;
+        double newY = alien.yProperty().get() + (alien.getVerticalSpeed() * delta) / 1000;
         if ((newY < 0) || (newY > limitMaxY)) {
             alien.getGame().alienReachedPlanet();
             return false;
