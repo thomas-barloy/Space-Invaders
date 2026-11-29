@@ -16,10 +16,13 @@
 
 package fr.univartois.butinfo.qdev.spaceinvaders.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.AlienUnit;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -251,10 +254,36 @@ public final class SpaceInvadersGame {
         ship = factory.createShip(getRightLimit() / 2, getBottomLimit());
         addMoving(ship);
         createWalls();
-        for (int i = 0; i < 3; i++) {
-            addMoving(factory.createAlien(getRightLimit() / 2, getTopLimit() + 100 * i));
-            nbRemainingAliens++;
+        createSquadron();
+    }
+
+    private void createSquadron() {
+        int rows = 3;
+        int columns = 6;
+        int spacing = spriteStore.getSpriteSize() + 20;
+        int startX = getRightLimit() / 2 - (columns * spacing) / 2;
+
+        List<IAnimated> aliens = new ArrayList<>();
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < columns; c++) {
+                IAnimated alien = factory.createSquadronAlien(
+                        startX + c * spacing, getTopLimit() + r * spacing);
+                aliens.add(alien);
+
+                // Ajout au contrôleur uniquement (affichage), pas à animatedObjects.
+                controller.addAnimated(alien);
+                alien.onSpawn();
+                nbRemainingAliens++;
+            }
         }
+
+        // L'escadrille réutilise le sprite du premier alien (AbstractAnimated en exige un).
+        AlienUnit unit = new AlienUnit(this, 0, 0, aliens.get(0).getSprite());
+        aliens.forEach(unit::addAlien);
+
+        // Seule l'escadrille est enregistrée dans les listes du jeu.
+        movingObjects.add(unit);
+        animatedObjects.add(unit);
     }
 
     /**
