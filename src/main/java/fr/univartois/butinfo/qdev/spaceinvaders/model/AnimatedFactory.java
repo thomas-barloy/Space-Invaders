@@ -39,6 +39,20 @@ public class AnimatedFactory implements IAnimatedFactory {
 
     @Override
     public IAnimated createAlien(int x, int y) {
+        IShootStrategy tirAleatoire = new RandomCompositeShootStrategy(
+                3000,
+                new BasicShootStrategy(),
+                new RandomShootStrategy()
+        );
+
+        IShootStrategy tirMoitieEcran = new ScreenHalfCompositeShootStrategy(
+                game.getWidth(),
+                new BasicShootStrategy(),
+                new SmartShootStrategy()
+        );
+
+        IShootStrategy strategieChoisie = random.nextBoolean() ? tirAleatoire : tirMoitieEcran;
+
         var alien = new VaisseauAlien(game, x, y, spriteStore.getSprite("alien"),
                 new RandomCompositeMovementStrategy(new BasicMovementStrategy(),
                         new SmartMovementStrategy(), new RandomMovementStrategy()),
@@ -83,5 +97,6 @@ public class AnimatedFactory implements IAnimatedFactory {
     public IAnimated createWall(int x, int y) {
         return new Mur(game, x, y, new MurIntact(spriteStore));
     }
+
 
 }
