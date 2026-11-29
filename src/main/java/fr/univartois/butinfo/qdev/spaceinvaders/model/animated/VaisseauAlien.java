@@ -2,11 +2,10 @@ package fr.univartois.butinfo.qdev.spaceinvaders.model.animated;
 
 import fr.univartois.butinfo.qdev.spaceinvaders.model.IAnimated;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.SpaceInvadersGame;
-import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.BasicMovementStrategy;
-import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.BasicShootStrategy;
-import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IMovementStrategy;
-import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.IShootStrategy;
+import fr.univartois.butinfo.qdev.spaceinvaders.model.strategy.*;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
+
+import java.util.List;
 
 public class VaisseauAlien extends AbstractAnimated {
 
@@ -27,7 +26,8 @@ public class VaisseauAlien extends AbstractAnimated {
         this.horizontalSpeed = 75;
         this.verticalSpeed = 15;
         this.movementStrategy = new BasicMovementStrategy();
-        this.shootStrategy = new BasicShootStrategy();
+        this.shootStrategy = new ShootStrategy(
+                List.of(new BasicShootStrategy(),new RandomShootStrategy(), new SmartShootStrategy() ));
     }
 
     public SpaceInvadersGame getGame() {
