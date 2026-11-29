@@ -120,11 +120,35 @@ public interface IGameElementFactory {
     IAnimated createWall(int x, int y);
 
     /**
-     * Donne le nombre d'aliens à créer au début du niveau géré par cette fabrique.
+     * Crée un alien destiné à faire partie d'une escadrille.
+     * Son déplacement ne modifie jamais sa vitesse : c'est l'escadrille qui s'en
+     * charge.
      *
-     * @return Le nombre d'aliens du niveau.
+     * @param x La position initiale de l'alien en x.
+     * @param y La position initiale de l'alien en y.
+     *
+     * @return L'alien qui a été créé.
+     *
+     * @throws IllegalStateException Si le jeu ou le fournisseur de sprites n'a pas
+     *         été renseigné.
      */
-    int getAlienCount();
+    IAnimated createSquadronAlien(int x, int y);
+
+    /**
+     * Donne le nombre de rangées d'aliens de l'escadrille du niveau géré par cette
+     * fabrique.
+     *
+     * @return Le nombre de rangées d'aliens.
+     */
+    int getSquadronRows();
+
+    /**
+     * Donne le nombre de colonnes d'aliens de l'escadrille du niveau géré par cette
+     * fabrique.
+     *
+     * @return Le nombre de colonnes d'aliens.
+     */
+    int getSquadronColumns();
 
     /**
      * Donne le délai séparant deux apparitions de bonus dans le niveau géré par
