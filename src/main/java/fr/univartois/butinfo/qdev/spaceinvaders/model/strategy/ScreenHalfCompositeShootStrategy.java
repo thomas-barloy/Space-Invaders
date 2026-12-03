@@ -7,7 +7,7 @@ public class ScreenHalfCompositeShootStrategy implements IShootStrategy {
     private final IShootStrategy leftHalfStrategy;
     private final IShootStrategy rightHalfStrategy;
 
-    public ScreenHalfCompositeShootStrategy(int width, IShootStrategy leftHalfStrategy, IShootStrategy rightHalfStrategy) {
+    public ScreenHalfCompositeShootStrategy(IShootStrategy leftHalfStrategy, IShootStrategy rightHalfStrategy) {
         this.leftHalfStrategy = leftHalfStrategy;
         this.rightHalfStrategy = rightHalfStrategy;
     }

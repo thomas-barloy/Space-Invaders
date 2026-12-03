@@ -46,12 +46,9 @@ public class AnimatedFactory implements IAnimatedFactory {
         );
 
         IShootStrategy tirMoitieEcran = new ScreenHalfCompositeShootStrategy(
-                game.getWidth(),
                 new BasicShootStrategy(),
                 new SmartShootStrategy()
         );
-
-        IShootStrategy strategieChoisie = random.nextBoolean() ? tirAleatoire : tirMoitieEcran;
 
         var alien = new VaisseauAlien(game, x, y, spriteStore.getSprite("alien"),
                 new RandomCompositeMovementStrategy(new BasicMovementStrategy(),

@@ -22,7 +22,6 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.AlienUnit;
-import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.model.factory.IGameElementFactory;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
@@ -54,6 +53,17 @@ public final class SpaceInvadersGame {
      * millisecondes).
      */
     private static final long SHOT_TEMPORIZATION = 500;
+
+    /**
+     * La limite à gauche pour la position des objets mobiles du jeu.
+     */
+    public static final int LEFT_LIMIT = 10;
+
+    /**
+     * Donne la limite en haut pour la position des objets mobiles du jeu (mesurée en
+     * pixels).
+     */
+    public static final int TOP_LIMIT = 10;
 
     /**
      * La largeur sur laquelle les objets du jeu peuvent se déplacer (en pixels).
@@ -178,7 +188,7 @@ public final class SpaceInvadersGame {
         this.height = height;
         this.spriteStore = spriteStore;
         this.levels = List.copyOf(levels);
-        this.factory = this.levels.get(0);
+        this.factory = this.levels.getFirst();
     }
 
     /**
@@ -200,16 +210,6 @@ public final class SpaceInvadersGame {
     }
 
     /**
-     * Donne la limite à gauche pour la position des objets mobiles du jeu (mesurée en
-     * pixels).
-     *
-     * @return La limite à gauche pour la position des objets mobiles du jeu.
-     */
-    public int getLeftLimit() {
-        return 10;
-    }
-
-    /**
      * Donne la limite à droite pour la position des objets mobiles du jeu (mesurée en
      * pixels).
      *
@@ -226,16 +226,6 @@ public final class SpaceInvadersGame {
      */
     public int getHeight() {
         return height;
-    }
-
-    /**
-     * Donne la limite en haut pour la position des objets mobiles du jeu (mesurée en
-     * pixels).
-     *
-     * @return La limite en haut pour la position des objets mobiles du jeu.
-     */
-    public int getTopLimit() {
-        return 10;
     }
 
     /**
@@ -315,7 +305,7 @@ public final class SpaceInvadersGame {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < columns; c++) {
                 IAnimated alien = factory.createSquadronAlien(
-                        startX + c * spacing, getTopLimit() + r * spacing);
+                        startX + c * spacing, TOP_LIMIT + r * spacing);
                 aliens.add(alien);
 
                 // Ajout au contrôleur uniquement (affichage), pas à animatedObjects.
@@ -326,7 +316,7 @@ public final class SpaceInvadersGame {
         }
 
         // L'escadrille réutilise le sprite du premier alien (AbstractAnimated en exige un).
-        AlienUnit unit = new AlienUnit(this, 0, 0, aliens.get(0).getSprite());
+        AlienUnit unit = new AlienUnit(this, 0, 0, aliens.getFirst().getSprite());
         aliens.forEach(unit::addAlien);
 
         // Seule l'escadrille est enregistrée dans les listes du jeu.
@@ -389,8 +379,8 @@ public final class SpaceInvadersGame {
      * @see #onStep(long)
      */
     private void dropBonus() {
-        int x = getLeftLimit() + random.nextInt(getRightLimit() - getLeftLimit() - spriteStore.getSpriteSize());
-        addMoving(factory.createBonus(x, getTopLimit()));
+        int x = LEFT_LIMIT + random.nextInt(getRightLimit() - LEFT_LIMIT - spriteStore.getSpriteSize());
+        addMoving(factory.createBonus(x, TOP_LIMIT));
     }
 
     /**

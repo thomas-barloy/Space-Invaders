@@ -91,4 +91,8 @@ public class VaisseauJoueur extends AbstractAnimated {
         return true;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
