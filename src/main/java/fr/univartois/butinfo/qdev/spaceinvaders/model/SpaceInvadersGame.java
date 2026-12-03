@@ -55,17 +55,6 @@ public final class SpaceInvadersGame {
     private static final long SHOT_TEMPORIZATION = 500;
 
     /**
-     * La limite à gauche pour la position des objets mobiles du jeu.
-     */
-    public static final int LEFT_LIMIT = 10;
-
-    /**
-     * Donne la limite en haut pour la position des objets mobiles du jeu (mesurée en
-     * pixels).
-     */
-    public static final int TOP_LIMIT = 10;
-
-    /**
      * La largeur sur laquelle les objets du jeu peuvent se déplacer (en pixels).
      */
     private final int width;
@@ -220,6 +209,16 @@ public final class SpaceInvadersGame {
     }
 
     /**
+     * Donne la limite à gauche pour la position des objets mobiles du jeu (mesurée en
+     * pixels).
+     *
+     * @return La limite à gauche pour la position des objets mobiles du jeu.
+     */
+    public int getLeftLimit() {
+        return 10;
+    }
+
+    /**
      * Donne la hauteur sur laquelle les objets du jeu peuvent se déplacer (en pixels).
      *
      * @return La hauteur du jeu.
@@ -237,6 +236,14 @@ public final class SpaceInvadersGame {
     public int getBottomLimit() {
         return height - 100;
     }
+
+    /**
+     * Donne la limite en haut pour la position des objets mobiles du jeu (mesurée en
+     * pixels).
+     *
+     * @return La limite en haut pour la position des objets mobiles du jeu.
+     */
+    public int getTopLimit() { return 10; }
 
     /**
      * Donne le nombre d'aliens encore vivants.
@@ -305,7 +312,7 @@ public final class SpaceInvadersGame {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < columns; c++) {
                 IAnimated alien = factory.createSquadronAlien(
-                        startX + c * spacing, TOP_LIMIT + r * spacing);
+                        startX + c * spacing, getTopLimit() + r * spacing);
                 aliens.add(alien);
 
                 // Ajout au contrôleur uniquement (affichage), pas à animatedObjects.
@@ -379,8 +386,8 @@ public final class SpaceInvadersGame {
      * @see #onStep(long)
      */
     private void dropBonus() {
-        int x = LEFT_LIMIT + random.nextInt(getRightLimit() - LEFT_LIMIT - spriteStore.getSpriteSize());
-        addMoving(factory.createBonus(x, TOP_LIMIT));
+        int x = getLeftLimit() + random.nextInt(getRightLimit() - getLeftLimit() - spriteStore.getSpriteSize());
+        addMoving(factory.createBonus(x, getTopLimit()));
     }
 
     /**
