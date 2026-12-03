@@ -421,6 +421,10 @@ public abstract class AbstractAnimated implements IAnimated {
         sprite.get().destroy();
     }
 
+    @Override public boolean isMur() { return false; }
+    @Override public boolean isVulnerable() { return true; }
+    @Override public void onHit() { /* rien par défaut */ }
+
     /*
      * (non-Javadoc)
      *
