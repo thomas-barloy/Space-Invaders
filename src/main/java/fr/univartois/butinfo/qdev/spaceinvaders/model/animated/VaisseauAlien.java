@@ -43,7 +43,7 @@ public class VaisseauAlien extends AbstractAnimated {
 
     @Override
     public void onCollisionWith(IAnimated other) {
-
+        // This method is empty because the method from the parent class is called instead
     }
 
     @Override
