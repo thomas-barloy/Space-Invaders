@@ -60,4 +60,9 @@ public class VaisseauAlien extends AbstractAnimated {
     public boolean isVaisseau() {
         return false;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
