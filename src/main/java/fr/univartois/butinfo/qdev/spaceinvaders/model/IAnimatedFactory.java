@@ -16,6 +16,7 @@
 
 package fr.univartois.butinfo.qdev.spaceinvaders.model;
 
+import fr.univartois.butinfo.qdev.spaceinvaders.model.animated.VaisseauAlien;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.ISpriteStore;
 import fr.univartois.butinfo.qdev.spaceinvaders.view.Sprite;
 
@@ -84,5 +85,35 @@ public interface IAnimatedFactory {
      * @return Le tir d'alien qui a été créé.
      */
     IAnimated createAlienShot(int x, int y);
+
+    /**
+     * Crée un bonus (choisi aléatoirement) en haut de l'écran.
+     *
+     * @param x La position en x du bonus.
+     * @param y La position en y du bonus.
+     *
+     * @return Le bonus créé.
+     */
+    IAnimated createBonus(int x, int y);
+
+    /**
+     * Crée un mur de protection.
+     *
+     * @param x La position en x du mur.
+     * @param y La position en y du mur.
+     *
+     * @return Le mur créé.
+     */
+    IAnimated createWall(int x, int y);
+
+    /**
+     * Crée un nouvel objet animé représentant une escadrille d'aliens.
+     *
+     * @param x La position initiale de l'objet en x.
+     * @param y La position initiale de l'objet en y.
+     *
+     * @return L'escadrille d'aliens qui a été créée.
+     */
+    IAnimated createSquadronAlien(int x, int y);
 
 }
