@@ -56,6 +56,11 @@ public final class SpaceInvadersGame {
     private static final long SHOT_TEMPORIZATION = 500;
 
     /**
+     * La limite à gauche pour la position des objets mobiles du jeu.
+     */
+    public static final int LEFT_LIMIT = 10;
+
+    /**
      * La largeur sur laquelle les objets du jeu peuvent se déplacer (en pixels).
      */
     private final int width;
@@ -178,7 +183,7 @@ public final class SpaceInvadersGame {
         this.height = height;
         this.spriteStore = spriteStore;
         this.levels = List.copyOf(levels);
-        this.factory = this.levels.get(0);
+        this.factory = this.levels.getFirst();
     }
 
     /**
@@ -197,16 +202,6 @@ public final class SpaceInvadersGame {
      */
     public int getWidth() {
         return width;
-    }
-
-    /**
-     * Donne la limite à gauche pour la position des objets mobiles du jeu (mesurée en
-     * pixels).
-     *
-     * @return La limite à gauche pour la position des objets mobiles du jeu.
-     */
-    public int getLeftLimit() {
-        return 10;
     }
 
     /**
@@ -389,7 +384,7 @@ public final class SpaceInvadersGame {
      * @see #onStep(long)
      */
     private void dropBonus() {
-        int x = getLeftLimit() + random.nextInt(getRightLimit() - getLeftLimit() - spriteStore.getSpriteSize());
+        int x = LEFT_LIMIT + random.nextInt(getRightLimit() - LEFT_LIMIT - spriteStore.getSpriteSize());
         addMoving(factory.createBonus(x, getTopLimit()));
     }
 
