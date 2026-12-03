@@ -69,4 +69,8 @@ public class Mur extends AbstractAnimated {
         return false;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
