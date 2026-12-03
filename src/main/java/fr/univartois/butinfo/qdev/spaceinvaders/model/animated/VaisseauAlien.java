@@ -43,7 +43,7 @@ public class VaisseauAlien extends AbstractAnimated {
 
     @Override
     public void onCollisionWith(IAnimated other) {
-
+        // This method is empty because the method from the parent class is called instead
     }
 
     @Override
@@ -59,5 +59,15 @@ public class VaisseauAlien extends AbstractAnimated {
     @Override
     public boolean isVaisseau() {
         return false;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }

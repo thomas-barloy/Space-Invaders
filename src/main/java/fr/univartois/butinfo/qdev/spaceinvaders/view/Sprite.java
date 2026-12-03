@@ -37,7 +37,7 @@ public abstract class Sprite {
     /**
      * La propriété contenant l'image (courante) de ce Sprite.
      */
-    private ObjectBinding<Image> imageProperty;
+    private final ObjectBinding<Image> imageProperty;
 
     /**
      * Crée une nouvelle instance de Sprite.

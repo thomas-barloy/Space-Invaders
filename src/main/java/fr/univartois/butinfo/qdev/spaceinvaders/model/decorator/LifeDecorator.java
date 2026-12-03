@@ -73,4 +73,8 @@ public class LifeDecorator extends AbstractAnimatedDecorator {
         }
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
