@@ -69,7 +69,7 @@ final class AnimatedSprite extends Sprite {
         var imageProperty = Bindings.valueAt(images, imageIndex);
 
         // On crée la timeline qui va gérer l'animation.
-        var timeline = new Timeline(new KeyFrame(Duration.millis(1000 / frameRate),
+        var timeline = new Timeline(new KeyFrame(Duration.millis((double) 1000 / frameRate),
                 _ -> imageIndex.set((imageIndex.get() + 1) % images.size())));
         timeline.setCycleCount(Animation.INDEFINITE);
         timeline.play();

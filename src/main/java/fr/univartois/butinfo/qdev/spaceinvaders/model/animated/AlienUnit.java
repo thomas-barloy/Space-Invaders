@@ -91,4 +91,9 @@ public class AlienUnit extends AbstractAnimated {
     @Override public boolean isAlien()    { return false; }
     @Override public boolean isTir()      { return false; }
     @Override public boolean isVaisseau() { return false; }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
