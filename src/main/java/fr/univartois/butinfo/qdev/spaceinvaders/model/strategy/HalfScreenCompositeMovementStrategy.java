@@ -21,6 +21,6 @@ public class HalfScreenCompositeMovementStrategy extends AbstractCompositeMoveme
     @Override
     protected IMovementStrategy selectStrategy(VaisseauAlien alien) {
         double center = alien.getX() + alien.getWidth() / 2.0;
-        return (center < alien.getGame().getWidth() / 2.0) ? strategies.get(0) : strategies.get(1);
+        return strategies.get((center < alien.getGame().getWidth() / 2.0) ? 0 : 1);
     }
 }
