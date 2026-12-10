@@ -64,7 +64,7 @@ public class Level3Factory extends AbstractGameElementFactory {
     @Override
     protected IShootStrategy createShootStrategy() {
         // Les aliens tirent au hasard sur une moitié de l'écran, et visent sur l'autre.
-        return new ScreenHalfCompositeShootStrategy(getGame().getWidth(),
+        return new ScreenHalfCompositeShootStrategy(
                 new RandomShootStrategy(), new SmartShootStrategy());
     }
 
